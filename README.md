@@ -1,6 +1,6 @@
 # imart
 
-Toko online dengan asisten AI. Dokumen produk dan rencana ada di `docs/`.
+Toko online dengan asisten AI.
 
 ## Prasyarat
 
