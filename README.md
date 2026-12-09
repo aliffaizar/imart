@@ -51,6 +51,14 @@ Konfigurasi ada di root dan berlaku untuk seluruh repo: `.oxlintrc.json` (Oxlint
 
 `pnpm install` memasang hook pre-commit (Lefthook, `lefthook.yml`): file yang di-stage diformat otomatis lalu di-stage ulang, dan commit ditolak bila Oxlint menemukan error. Lint type-aware membaca tipe library `@imart/*` dari `dist/`, jadi jalankan `pnpm build` sekali setelah clone.
 
+## CI
+
+`.github/workflows/ci.yml` jalan di setiap pull request dan setiap push ke `master`: build, `pnpm lint`, `pnpm format:check`, typecheck, lalu tes unit dan e2e. Di pull request, typecheck dan tes hanya dijalankan untuk paket yang berubah (`turbo --affected`); di `master` untuk semua paket. Untuk mengulang pengecekan yang sama di lokal:
+
+```sh
+pnpm build && pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm test:e2e
+```
+
 ## Struktur
 
 - `apps/api` — REST API NestJS (port 3001; `GET /healthz`)
