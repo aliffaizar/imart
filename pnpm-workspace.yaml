@@ -2,9 +2,13 @@ packages:
   - apps/*
   - libs/*
 
+# Build script lefthook ditolak; hook dipasang eksplisit lewat skrip "prepare" di root.
+allowBuilds:
+  lefthook: false
+
 # Versi dependensi yang dipakai lebih dari satu paket; rujuk dengan "catalog:".
 catalog:
-  "@types/node": ^24.0.0
+  '@types/node': ^24.0.0
   typescript: ~6.0.2
   vite: ^8.0.0
   vitest: ^4.1.2

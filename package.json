@@ -3,20 +3,29 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@12.26.0",
-  "engines": {
-    "node": ">=24"
-  },
   "scripts": {
     "dev": "turbo run dev",
     "build": "turbo run build",
     "typecheck": "turbo run typecheck",
+    "lint": "oxlint --deny-warnings",
+    "lint:fix": "oxlint --fix",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
     "test": "turbo run test",
     "test:e2e": "turbo run test:e2e",
-    "clean": "turbo run clean"
+    "clean": "turbo run clean",
+    "prepare": "lefthook install"
   },
   "devDependencies": {
+    "lefthook": "2.3.2",
+    "oxfmt": "0.82.0",
+    "oxlint": "1.97.0",
+    "oxlint-tsgolint": "7.0.2009",
     "turbo": "^2.11.14",
     "typescript": "catalog:"
-  }
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@12.26.0"
 }

@@ -1,0 +1,11 @@
+# Pre-commit: format file yang di-stage, lalu lint (type-aware).
+# Dipasang otomatis oleh `pnpm install` (skrip "prepare" di package.json root).
+pre-commit:
+  jobs:
+    - name: format
+      run: pnpm exec oxfmt --no-error-on-unmatched-pattern {staged_files}
+      stage_fixed: true
+
+    - name: lint
+      glob: '*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}'
+      run: pnpm exec oxlint --no-error-on-unmatched-pattern {staged_files}

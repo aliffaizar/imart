@@ -20,9 +20,6 @@ describe('GET /healthz', () => {
   });
 
   it('menjawab 200 dengan status ok', async () => {
-    await request(app.getHttpServer())
-      .get('/healthz')
-      .expect(200)
-      .expect({ status: 'ok' });
+    await request(app.getHttpServer()).get('/healthz').expect(200).expect({ status: 'ok' });
   });
 });
